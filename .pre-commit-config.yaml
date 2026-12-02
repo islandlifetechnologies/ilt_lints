@@ -1,18 +1,30 @@
 repos:
   - repo: https://github.com/islandlifetechnologies/gh_tools
-    rev: v1.1.2
+    rev: v1.1.7
     hooks:
-      - id: scan-packages
+      - id: monorepo
         name: scan-packages
+        priority: 1
       - id: all
         name: ilt_lints
-        args: [--path=packages/ilt_lints]
-        files: ^packages/ilt_lints/(.*pubspec\.yaml|.*\.dart)$
+        args: ["--path=packages/ilt_lints"]
+        files: ^packages/ilt_lints/$
+        priority: 2
       - id: all
         name: jaspr_lint_builder
-        args: [--path=packages/jaspr_lint_builder]
-        files: ^packages/jaspr_lint_builder/(.*pubspec\.yaml|.*\.dart)$
+        args: ["--path=packages/jaspr_lint_builder"]
+        files: ^packages/jaspr_lint_builder/$
+        priority: 2
       - id: all
         name: quick_fix
-        args: [--path=packages/quick_fix]
-        files: ^packages/quick_fix/(.*pubspec\.yaml|.*\.dart)$
+        args: ["--path=packages/quick_fix"]
+        files: ^packages/quick_fix/$
+        priority: 2
+  - repo: local
+    hooks:
+      - id: check-ilt-lints-version
+        name: check ilt_lints lib/lints.yaml version
+        entry: dart run scripts/check_ilt_lints_version.dart
+        language: dart
+        files: ^packages/ilt_lints/(pubspec\.yaml|lib/lints\.yaml)$
+        pass_filenames: false
