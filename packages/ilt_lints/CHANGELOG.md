@@ -1,3 +1,7 @@
+## 2.3.1
+
+- Updated minimum plugin version
+
 ## 2.3.0
 
 - `sort_widget_parameters` -- Sort `child`, `children`, `builder`, and `itemBuilder` named parameters last (alphabetically) in `Widget` constructors and invocations. Enabled by default, includes a quick fix, and takes priority over `sort_named_parameters`.
