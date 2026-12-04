@@ -7,11 +7,12 @@ publish_to: none
 
 workspace:
   - packages/ilt_lints
+  - packages/ilt_lints_annotation
   - packages/jaspr_lint_builder
   - packages/quick_fix
 
 dependencies:
-  ilt_lints: ^2.0.2
+  ilt_lints: ^2.3.1
 
 dev_dependencies:
   jaspr_lint_builder: ^1.0.0

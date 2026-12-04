@@ -1,0 +1,11 @@
+name: ilt_lints_annotation
+description: Annotations for the ilt_lints package
+repository: https://github.com/islandlifetechnologies/ilt_lints
+version: 1.0.0
+
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  test: ^1.33.0

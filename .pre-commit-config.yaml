@@ -11,6 +11,11 @@ repos:
         files: ^packages/ilt_lints/$
         priority: 2
       - id: all
+        name: ilt_lints_annotation
+        args: ["--path=packages/ilt_lints_annotation"]
+        files: ^packages/ilt_lints_annotation/$
+        priority: 2
+      - id: all
         name: jaspr_lint_builder
         args: ["--path=packages/jaspr_lint_builder"]
         files: ^packages/jaspr_lint_builder/$

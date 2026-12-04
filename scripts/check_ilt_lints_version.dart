@@ -1,8 +1,8 @@
 import 'dart:io';
 
-const String _lintsYamlPath = 'packages/ilt_lints/lib/lints.yaml';
-const String _packageDir = 'packages/ilt_lints';
-const String _pubspecPath = 'packages/ilt_lints/pubspec.yaml';
+const _lintsYamlPath = 'packages/ilt_lints/lib/lints.yaml';
+const _packageDir = 'packages/ilt_lints';
+const _pubspecPath = 'packages/ilt_lints/pubspec.yaml';
 
 String _cleanYamlScalar(String raw) {
   var value = raw.split('#').first.trim();

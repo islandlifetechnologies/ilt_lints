@@ -164,6 +164,28 @@ export 'src/alpha.dart';
     expect(fixed, expected);
   }
 
+  Future<void> test_ignoreExportAnnotationFilesAreIgnored() async {
+    newFile('$testPackageLibPath/src/alpha.dart', 'class Alpha {}');
+    newFile('$testPackageLibPath/src/ignored_class.dart', '''
+@IgnoreExport()
+class IgnoredClass {}
+''');
+    newFile('$testPackageLibPath/src/ignored_library.dart', '''
+@IgnoreExport()
+library;
+
+class IgnoredLibrary {}
+''');
+    newFile('$testPackageLibPath/src/ignored_prefixed.dart', '''
+@ilt.IgnoreExport()
+void ignoredHelper() {}
+''');
+
+    await assertNoDiagnostics('''
+export 'src/alpha.dart';
+''');
+  }
+
   Future<void> test_multipleExportersConfigured() async {
     newAnalysisOptionsYamlFile(testPackageRootPath, '''
 linter:
@@ -205,6 +227,61 @@ export 'second/b.dart';
     newFile(otherPath, 'class Other {}');
 
     final unitResult = await resolveFile(otherPath);
+    final diagnostics = unitResult.diagnostics
+        .where((d) => d.diagnosticCode == ExportLibrary.code)
+        .toList();
+    expect(diagnostics, isEmpty);
+  }
+
+  Future<void> test_partOfFilesAreIgnored() async {
+    newFile('$testPackageLibPath/src/alpha.dart', '''
+part 'alpha_part.dart';
+part 'alpha.g.dart';
+
+class Alpha {}
+''');
+    newFile('$testPackageLibPath/src/alpha_part.dart', '''
+part of 'alpha.dart';
+
+class AlphaPart {}
+''');
+    newFile('$testPackageLibPath/src/alpha.g.dart', '''
+// GENERATED CODE - DO NOT MODIFY BY HAND
+part of 'alpha.dart';
+
+class AlphaGenerated {}
+''');
+
+    await assertNoDiagnostics('''
+export 'src/alpha.dart';
+''');
+  }
+
+  Future<void> test_partOfFilesMatchingExporterGlobAreIgnored() async {
+    newAnalysisOptionsYamlFile(testPackageRootPath, '''
+linter:
+  rules:
+    - export_library
+
+export_library:
+  - exporter: lib/**/*.dart
+    include:
+      - src/**/*.dart
+''');
+
+    newFile('$testPackageLibPath/src/alpha.dart', '''
+part 'alpha_part.dart';
+
+class Alpha {}
+''');
+    final partPath = '$testPackageLibPath/src/alpha_part.dart';
+    newFile(partPath, '''
+part of 'alpha.dart';
+
+class AlphaPart {}
+''');
+
+    final unitResult = await resolveFile(partPath);
     final diagnostics = unitResult.diagnostics
         .where((d) => d.diagnosticCode == ExportLibrary.code)
         .toList();

@@ -13,7 +13,7 @@ description: |
   include: package:ilt_lints/lints.yaml
   ```
 package: ilt_lints
-version: ^2.3.1
+version: ^2.3.2
 lints:
   - name: avoid_large_ccn
     tags:

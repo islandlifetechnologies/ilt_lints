@@ -20,6 +20,9 @@ env:
     ilt_lints:
       paths:
         - packages/ilt_lints/**
+    ilt_lints_annotation:
+      paths:
+        - packages/ilt_lints_annotation/**
     jaspr_lint_builder:
       paths:
         - packages/jaspr_lint_builder/**

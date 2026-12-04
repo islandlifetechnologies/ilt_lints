@@ -1,6 +1,7 @@
 import 'package:analyzer/analysis_rule/analysis_rule.dart';
 import 'package:analyzer/analysis_rule/rule_context.dart';
 import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
+import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
@@ -69,6 +70,10 @@ class ExportLibrary({List<ExportLibraryOption>? options}) extends AnalysisRule {
     List<ExportLibraryOption>? optionsOverride,
     required CompilationUnit unit,
   }) {
+    if (unit.directives.any((d) => d is PartOfDirective)) {
+      return const [];
+    }
+
     final effectiveOptions =
         (optionsOverride != null && optionsOverride.isNotEmpty)
         ? optionsOverride
@@ -153,6 +158,9 @@ class ExportLibrary({List<ExportLibraryOption>? options}) extends AnalysisRule {
         );
         if (isExcluded) {
           continue;
+        }
+        if (_isIgnoredCandidateFile(candidate)) {
+          break;
         }
 
         requiredRelativePaths.add(p.posix.normalize(candidateRelativePath));
@@ -358,6 +366,26 @@ class ExportLibrary({List<ExportLibraryOption>? options}) extends AnalysisRule {
     return null;
   }
 
+  static bool _hasIgnoreExportAnnotation(CompilationUnit unit) {
+    final visitor = _IgnoreExportAnnotationVisitor();
+    unit.accept(visitor);
+    return visitor.found;
+  }
+
+  static bool _isIgnoredCandidateFile(File file) {
+    try {
+      final content = file.readAsStringSync();
+      final result = parseString(content: content, throwIfDiagnostics: false);
+      final unit = result.unit;
+      if (unit.directives.any((d) => d is PartOfDirective)) {
+        return true;
+      }
+      return _hasIgnoreExportAnnotation(unit);
+    } on Object {
+      return false;
+    }
+  }
+
   static bool _matchesAnyGlob(
     List<String> patterns, {
     required String candidateRelativePath,
@@ -538,5 +566,26 @@ class const _Visitor(
       node,
       arguments: [missingExports.map((uri) => "'$uri'").join(', ')],
     );
+  }
+}
+
+class _IgnoreExportAnnotationVisitor extends RecursiveAstVisitor<void> {
+  var found = false;
+
+  @override
+  void visitAnnotation(Annotation node) {
+    if (found) {
+      return;
+    }
+    final name = node.name;
+    final simpleName = switch (name) {
+      SimpleIdentifier() => name.name,
+      PrefixedIdentifier() => name.identifier.name,
+    };
+    if (simpleName == 'IgnoreExport') {
+      found = true;
+      return;
+    }
+    super.visitAnnotation(node);
   }
 }

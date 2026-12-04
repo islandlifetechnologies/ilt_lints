@@ -1,3 +1,8 @@
+## 2.3.2
+
+- Updated `export_library` to ignore files that are `part of` another file or contain the `@IgnoreExport` annotation.
+- Added check for `@IgnoreExport` annotation to avoid linting the export for a given file.
+
 ## 2.3.1
 
 - Updated minimum plugin version
