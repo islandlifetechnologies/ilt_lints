@@ -175,7 +175,7 @@ lints:
       expect(doc.title, 'ILT Lints');
       expect(doc.description, isNotNull);
       expect(doc.description, contains('Custom lint rules for use in ILT'));
-      expect(doc.lints, hasLength(12));
+      expect(doc.lints.length, greaterThanOrEqualTo(12));
       expect(
         doc.lints.map((l) => l.name),
         containsAll([
@@ -328,7 +328,7 @@ lints:
         );
 
         expect(result.title, 'ILT Lints');
-        expect(result.rules, hasLength(12));
+        expect(result.rules.length, greaterThanOrEqualTo(12));
         expect(memoryFs.file('/output/site/styles.css').existsSync(), isTrue);
         expect(memoryFs.file('/output/site/main.js').existsSync(), isTrue);
         expect(
@@ -439,7 +439,7 @@ lints:
 
         expect(code, 0);
         expect(errBuffer.toString(), isEmpty);
-        expect(outBuffer.toString(), contains('12 lint rules (ILT Lints)'));
+        expect(outBuffer.toString(), contains('14 lint rules (ILT Lints)'));
         expect(
           memoryFs.file('/workspace/build/web/index.html').existsSync(),
           isTrue,

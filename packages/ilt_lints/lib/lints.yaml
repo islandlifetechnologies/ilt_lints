@@ -2,7 +2,7 @@ include: package:flutter_lints/flutter.yaml
 
 plugins:
   ilt_lints:
-    version: ^2.3.2
+    version: ^2.3.3
     diagnostics:
       prefer_const_constructors: true
       prefer_named_parameters: true

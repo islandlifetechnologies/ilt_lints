@@ -1,3 +1,7 @@
+## 2.3.3
+
+- Bug fixes
+
 ## 2.3.2
 
 - Updated `export_library` to ignore files that are `part of` another file or contain the `@IgnoreExport` annotation.

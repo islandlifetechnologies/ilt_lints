@@ -569,7 +569,7 @@ class const _Visitor(
   }
 }
 
-class _IgnoreExportAnnotationVisitor extends RecursiveAstVisitor<void> {
+class _IgnoreExportAnnotationVisitor() extends RecursiveAstVisitor<void> {
   var found = false;
 
   @override
